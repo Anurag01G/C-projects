@@ -1,0 +1,163 @@
+
+#include<iostream>
+#include<fstream>
+//#include<windows.h>
+#include<sstream>
+using namespace std;
+
+class login
+{
+    private:
+    string LoginID, password;
+
+    public:
+    void setID(string ID)
+    {
+        LoginID=ID;
+    }
+
+    void setPass(string pass)
+    {
+        password=pass;
+    }
+
+    string getID()
+    {
+        return LoginID;
+    }
+
+    string getPass()
+    {
+        return password;
+    }
+
+    void registration(login l)
+    {
+        //system("cls");
+        string id, pass;
+
+        cout<<"\nEnter Login ID = ";
+        cin>>id;
+        l.setID(id);
+
+        start:
+        cout<<"\nEnter Strong password = ";
+        cin>>pass;
+
+        if(pass.length()>=8)
+        {
+            l.setPass(pass);
+        }
+        else
+        {
+            cout<<"\nEntered password must be greater than or equal to 8 characters."<<endl;
+            goto start;
+        }
+
+        ofstream outfile("Login.txt", ios::app);
+        if(!outfile)
+        {
+            cout<<"\nError : File is not open."<<endl;
+        }
+        else
+        {
+            outfile<<l.getID()<<" : "<<l.getPass()<<endl;
+            cout<<"User Register Successfully..!"<<endl;
+        }
+        outfile.close();
+        //Sleep(3000);
+    }
+
+    void Login(login l)
+    {
+        //system("cls");
+        string ID, pass;
+
+        cout<<"Enter Login ID = ";
+        cin>>ID;
+
+        cout<<"Enter Your Password = ";
+        cin>>pass;
+
+        ifstream infile("Login.txt");
+        if(!infile)
+        {
+            cout<<"Error : File is not open."<<endl;
+        }
+        else
+        {
+            string line;
+            bool found = false;
+
+            while(getline(infile, line))
+            {
+                stringstream ss(line);
+                string userID, userPass;
+                char separator;
+
+                ss>>userID>>separator>>userPass;
+
+                if(ID==userID && pass==userPass)
+                {
+                    found = true;
+                    cout<<"\tPlease Wait";
+                    for(int i=0; i<3; i++)
+                    {
+                        cout<<".";
+                        //Sleep(800);
+                    }
+                    //system("cls");
+                    cout<<"\tWelcome To This Page!"<<endl;
+                    break;
+                }
+            }
+
+            if(!found)
+            {
+                cout<<"\tError: Incorrect Login ID Or Password!"<<endl;
+            }
+        }
+
+        infile.close();
+        //Sleep(5000);
+    }
+};
+
+int main()
+{
+    login l;
+    bool exit = false;
+
+    while(!exit)
+    {
+        //system("cls");
+        int choice;
+
+        cout<<"\tWelcome To Registration & Login Form"<<endl;
+        cout<<"\t************************************"<<endl;
+        cout<<"\t1.Register."<<endl;
+        cout<<"\t2.Login."<<endl;
+        cout<<"\t3.Exit."<<endl;
+        cout<<"\tEnter Choice: ";
+        cin>>choice;
+
+        if(choice==1)
+        {
+            l.registration(l);
+        }
+        else if(choice==2)
+        {
+            l.Login(l);
+        }
+        else if(choice==3)
+        {
+            //system("cls");
+            exit = true;
+            cout<<"\tGood Luck!"<<endl;
+            //Sleep(3000);
+        }
+    }
+
+    //Sleep(5000);
+    return 0;
+}
